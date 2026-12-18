@@ -10,7 +10,9 @@ import java.io.IOException
 import java.util.concurrent.TimeUnit
 import kotlin.coroutines.resumeWithException
 
-const val KudoSourceUrl = "https://github.com/woliubang256/kudo-android"
+private const val KudoRepository = "kudolabs/kudo-android"
+const val KudoSourceUrl = "https://github.com/$KudoRepository"
+internal const val KudoLatestReleaseApi = "https://api.github.com/repos/$KudoRepository/releases/latest"
 
 internal data class StableVersion(val major: Int, val minor: Int, val patch: Int) : Comparable<StableVersion> {
     override fun compareTo(other: StableVersion): Int =
@@ -43,7 +45,7 @@ class GitHubUpdates(
     private val client: OkHttpClient = OkHttpClient.Builder().connectTimeout(15, TimeUnit.SECONDS)
         .readTimeout(20, TimeUnit.SECONDS).callTimeout(25, TimeUnit.SECONDS)
         .followRedirects(false).followSslRedirects(false).build(),
-    private val endpoint: HttpUrl = "https://api.github.com/repos/woliubang256/kudo-android/releases/latest".toHttpUrl(),
+    private val endpoint: HttpUrl = KudoLatestReleaseApi.toHttpUrl(),
 ) {
     suspend fun latest(): GitHubRelease {
         val request = Request.Builder().url(endpoint).header("Accept", "application/vnd.github+json")

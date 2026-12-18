@@ -6,7 +6,7 @@
 
 ## 安装正式版
 
-从 [GitHub Releases](https://github.com/woliubang256/kudo-android/releases/latest) 下载 `kodo_<version>_release_arm64-v8a.apk`，在手机上打开安装。当前仅支持 arm64-v8a，最低 Android 8.0。
+从 [GitHub Releases](https://github.com/kudolabs/kudo-android/releases/latest) 下载 `kodo_<version>_release_arm64-v8a.apk`，在手机上打开安装。当前仅支持 arm64-v8a，最低 Android 8.0。
 
 正式版包名为 `com.kudo.android`，开发版为 `com.kudo.android.debug`，桌面名称为“酷DO 开发版”，两者可并存且数据独立。覆盖更新各自应用时需要包名和签名一致，请继续使用原签名构建并通过 `adb install -r` 更新，不要为解决签名冲突卸载应用或清除数据。独立开发版首次使用需要单独登录。
 
@@ -27,7 +27,7 @@ adb -s <真机序列号> shell am start -n com.kudo.android.debug/com.kudo.andro
 
 输出：`app/build/outputs/apk/debug/app-debug.apk`。没有私有签名配置时，源码克隆使用 Android 默认 Debug 证书。
 
-覆盖安装或运行真机测试前，先核对版本和签名。`app/build.gradle.kts` 的本地默认值是 `versionName=0.1.0`、`versionCode=1`；如果真机已安装更高版本，必须用不低于已安装版本的参数构建，例如：
+覆盖安装或运行真机测试前，先核对版本和签名。`app/build.gradle.kts` 的本地默认值是 `versionName=0.4.4`、`versionCode=4005`；如果真机已安装更高版本，必须用不低于已安装版本的参数构建，例如：
 
 ```powershell
 adb -s <真机序列号> shell dumpsys package com.kudo.android.debug | Select-String 'versionCode=|versionName='
@@ -100,7 +100,7 @@ Windows 可将密钥库 Base64 直接复制到剪贴板，再粘贴到对应 Sec
 [Convert]::ToBase64String([IO.File]::ReadAllBytes((Resolve-Path 'signing/kudo-release.p12').Path)) | Set-Clipboard
 ```
 
-当前已公开正式 Release 为 `v0.2.4` / `versionCode=2005`。本次先构建包含最新改动的本地 `0.2.3` / `2004` 正式包，再升级至 `0.2.4` / `2005`；新版本产物为 `kodo_0.2.4_release_arm64-v8a.apk` 和同名 `.sha256`，云编译及发布成功，实际附件已复核签名、版本和校验值。正式 Release 只包含 `arm64-v8a`。自动发布从上一个已公开正式 Release 到当前 Tag 的 commit 中筛选 App 运行时变化，失败 Tag 和草稿不截断更新日志，首次版本包含完整历史。新提交请使用 `feat:`、`fix:`、`perf:`、`doc:`、`test:`、`build:`、`ci:`、`chore:` 等前缀，冒号后写中文说明；只有 `feat:`、`fix:`、`perf:` 且实际修改 `app/src/main/` 运行时源码或资源、或随包打包的 `native/doh/` 原生代码的提交会进入更新日志，文档、测试、工具链、CI、许可证和合并提交被过滤。
+0.4.4 的发布目标是 `v0.4.4` / `versionCode=4005`，正式产物应为 `kodo_0.4.4_release_arm64-v8a.apk` 及同名 `.sha256`。新仓库的发布流程必须使用既有正式签名；只创建仓库或推送源码不会产生可升级的 APK。旧版本已写入原仓库的更新地址，旧地址不可用时需要手动安装同签名新版。自动发布从上一个已公开正式 Release 到当前 Tag 的 commit 中筛选 App 运行时变化，失败 Tag 和草稿不截断更新日志，首次版本包含完整历史。新提交请使用 `feat:`、`fix:`、`perf:`、`doc:`、`test:`、`build:`、`ci:`、`chore:` 等前缀，冒号后写中文说明；只有 `feat:`、`fix:`、`perf:` 且实际修改 `app/src/main/` 运行时源码或资源、或随包打包的 `native/doh/` 原生代码的提交会进入更新日志，文档、测试、工具链、CI、许可证和合并提交被过滤。
 
 发布前先由当前 AI 协作者整理日志，再提交并打 Tag。脚本提取原始候选和校验来源，AI 负责合并同一功能的多次提交及后续修复，写成“新增、修复、调整”下的简短中文条目；同一新增功能的配套修复并入新增条目，保留最终效果，省略开发、调试及测试过程。整理时必须对照 App 变更核实，避免遗漏或夸大。CI 直接读取已提交的版本文件，不调用模型，无需 AI API Key。
 

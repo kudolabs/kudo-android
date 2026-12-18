@@ -116,10 +116,10 @@ android {
         manifestPlaceholders["linkHost"] = "linux.do"
         minSdk = 26
         targetSdk = 36
-        versionCode = providers.gradleProperty("versionCode").orElse("1").get()
+        versionCode = providers.gradleProperty("versionCode").orElse("4005").get()
             .toIntOrNull()?.takeIf { it in 1..2_100_000_000 }
             ?: throw GradleException("versionCode must be an integer between 1 and 2100000000.")
-        versionName = providers.gradleProperty("versionName").orElse("0.1.0").get()
+        versionName = providers.gradleProperty("versionName").orElse("0.4.4").get()
         ndk { abiFilters += "arm64-v8a" }
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

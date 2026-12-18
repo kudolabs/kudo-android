@@ -213,7 +213,7 @@ def published_baseline(pages: object, tag: str) -> str:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--tag", required=True)
-    parser.add_argument("--repository", default="woliubang256/kudo-android")
+    parser.add_argument("--repository", default="kudolabs/kudo-android")
     baseline = parser.add_mutually_exclusive_group()
     baseline.add_argument("--previous-tag", help="Previous published release tag; an empty value includes all history")
     baseline.add_argument("--published-releases", type=Path, help="JSON page array returned by gh api --paginate --slurp")

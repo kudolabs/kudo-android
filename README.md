@@ -2,13 +2,13 @@
 
 ![酷DO 应用封面](docs/readme-preview/banner.png)
 
-[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-yellow.svg)](LICENSE) [![最新版本](https://img.shields.io/github/v/release/woliubang256/kudo-android?label=Release&color=yellow)](https://github.com/woliubang256/kudo-android/releases/latest)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-yellow.svg)](LICENSE) [![最新版本](https://img.shields.io/github/v/release/kudolabs/kudo-android?label=Release&color=yellow)](https://github.com/kudolabs/kudo-android/releases/latest)
 
 Linux.do 社区的 Android 原生第三方客户端，使用 Kotlin 与 Jetpack Compose 开发。以社区 Logo 的黄色为主色，结合液态玻璃材质，提供原生话题阅读、社区互动和账号管理。
 
 支持 **Android 8.0 及以上**，当前安装包仅提供 **arm64-v8a**。
 
-[下载最新版本](https://github.com/woliubang256/kudo-android/releases/latest) · [构建与安装](docs/BUILDING.md) · [第三方组件与参考](THIRD_PARTY_NOTICES.md)
+[下载最新版本](https://github.com/kudolabs/kudo-android/releases/latest) · [构建与安装](docs/BUILDING.md) · [第三方组件与参考](THIRD_PARTY_NOTICES.md)
 
 <details>
 <summary>界面预览</summary>

@@ -1,6 +1,7 @@
 package com.kudo.android.data
 
 import kotlinx.coroutines.*
+import okhttp3.ResponseBody.Companion.toResponseBody
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
 import org.json.JSONObject
@@ -8,6 +9,21 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class GitHubUpdatesTest {
+    @Test fun defaultClientQueriesOnlyTheNewReleaseRepository() = runBlocking {
+        val client = okhttp3.OkHttpClient.Builder().addInterceptor { chain ->
+            val request = chain.request()
+            assertEquals("https://api.github.com/repos/kudolabs/kudo-android/releases/latest", request.url.toString())
+            assertNull(request.header("Cookie"))
+            assertNull(request.header("Authorization"))
+            okhttp3.Response.Builder().request(request).protocol(okhttp3.Protocol.HTTP_1_1)
+                .code(200).message("OK")
+                .body("""{"tag_name":"v0.4.4"}""".toResponseBody()).build()
+        }.build()
+        val release = GitHubUpdates(client = client).latest()
+        assertTrue(release.isNewerThan("0.4.3"))
+        assertEquals("https://github.com/kudolabs/kudo-android/releases/tag/v0.4.4", release.url)
+    }
+
     @Test fun onlyUploadedOfficialVersionMatchedApkCanBeDownloaded() {
         val name = "kodo_1.2.3_release_arm64-v8a.apk"
         val url = "$KudoSourceUrl/releases/download/v1.2.3/$name"
@@ -19,7 +35,8 @@ class GitHubUpdatesTest {
         for (bad in listOf(asset().put("name", "debug.apk"), asset().put("state", "new"),
             asset().put("size", 0), asset().put("browser_download_url", "http://github.com/evil.apk"),
             asset().put("browser_download_url", url.replace("v1.2.3/", "v1.2.2/")),
-            asset().put("browser_download_url", url.replace("woliubang256", "other")))) {
+            asset().put("browser_download_url", url.replace("kudolabs", "other")),
+            asset().put("browser_download_url", url.replace("kudolabs", "woliubang256")))) {
             assertNull(parse(bad).apk)
         }
         assertNull(parseRelease(JSONObject().put("tag_name", "v1.2.3")).apk)
